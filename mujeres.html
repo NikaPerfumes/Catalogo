@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colección | Nika Perfumes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        :root { --oro: #d4af37; --negro: #111; --blanco: #fff; --gris: #222; --oro-suave: #e6cc80; }
+        * { box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; background: var(--negro); color: var(--blanco); margin: 0; }
+        
+        /* Navbar adaptable */
+        .navbar { padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--oro); position: sticky; top: 0; background: var(--negro); z-index: 1000; }
+        .navbar a { color: var(--oro); text-decoration: none; font-weight: bold; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
+        
+        .container { padding: 40px 8%; max-width: 1400px; margin: auto; }
+        h2 { font-family: 'Playfair Display', serif; font-size: 3rem; text-align: center; margin-bottom: 40px; color: var(--oro); letter-spacing: 2px; }
+
+        /* Cuadrícula Inteligente: 3 o 4 columnas en laptop, 1 o 2 en celular */
+        .grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
+            gap: 30px; 
+        }
+
+        .card { 
+            background: var(--gris); 
+            padding: 25px; 
+            border-radius: 12px; 
+            text-align: center; 
+            transition: transform 0.3s ease, border-color 0.3s ease; 
+            border: 1px solid rgba(212, 175, 55, 0.1); 
+            display: flex;
+            flex-direction: column;
+        }
+        .card:hover { border-color: var(--oro); transform: translateY(-10px); }
+
+        .card img { 
+            width: 100%; 
+            height: 250px; /* Tamaño ideal para laptop */
+            object-fit: cover; 
+            border-radius: 8px; 
+            margin-bottom: 20px; 
+        }
+
+        .card h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 10px; color: var(--blanco); }
+        
+        .card .descripcion { 
+            font-size: 0.9rem; 
+            color: #bbb; 
+            font-weight: 300; 
+            line-height: 1.6; 
+            margin-bottom: 20px; 
+            flex-grow: 1;
+        }
+
+        .card .precio { color: var(--oro); font-weight: bold; font-size: 1.3rem; margin-bottom: 20px; }
+
+        .btn-ws { 
+            background: #25d366; 
+            color: white; 
+            padding: 12px 20px; 
+            text-decoration: none; 
+            border-radius: 50px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            gap: 10px; 
+            font-weight: bold; 
+            transition: background 0.3s;
+        }
+        .btn-ws:hover { background: #1ebe57; }
+
+        /* Ajustes específicos para Celulares */
+        @media (max-width: 768px) {
+            .container { padding: 30px 5%; }
+            h2 { font-size: 2.2rem; }
+            .grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 15px; }
+            .card { padding: 15px; }
+            .card img { height: 180px; margin-bottom: 12px; }
+            .card h3 { font-size: 1.1rem; }
+            .card .descripcion { font-size: 0.8rem; margin-bottom: 15px; }
+            .card .precio { font-size: 1.1rem; }
+            .btn-ws { font-size: 0.85rem; padding: 10px; }
+        }
+
+        /* Ajuste para pantallas muy pequeñas */
+        @media (max-width: 400px) {
+            .grid { grid-template-columns: 1fr; }
+        }
+        /* 🔍 Barra de búsqueda */
+.search-container {
+    width: 100%;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: center;
+}
+
+.search-box {
+    width: 100%;
+    max-width: 500px;
+    position: relative;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 12px 45px 12px 15px;
+    border-radius: 50px;
+    border: 1px solid var(--oro);
+    background: var(--gris);
+    color: var(--blanco);
+    font-size: 0.95rem;
+    outline: none;
+}
+
+.search-box input::placeholder {
+    color: #aaa;
+}
+
+.search-box span {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--oro);
+}
+
+/* 📱 Ajuste móvil */
+@media (max-width: 768px) {
+    .search-container {
+        padding: 15px 5%;
+    }
+
+    .search-box input {
+        font-size: 0.85rem;
+        padding: 10px 40px 10px 12px;
+    }
+}
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <a href="index.html">← Volver al Inicio</a>
+    <span style="letter-spacing: 3px; color: var(--oro); font-weight: bold;">NIKA PERFUMES</span>
+    <div></div>
+</div>
+<!-- 🔍 AQUÍ VA LA BARRA -->
+<div class="search-container">
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Buscar perfume...">
+        <span>🔍</span>
+    </div>
+</div>
+
+<div class="container">
+    <h2>Nuestra Colección Para Damas</h2>
+    
+    <div class="grid">
+        <div class="card">
+            <img src="https://m.media-amazon.com/images/I/71YGd6tvXUL._AC_UF350,350_QL80_.jpg" alt="Lattafa Yara">
+            <h3>Lattafa Yara</h3>
+            <p class="descripcion">Perfume femenino, dulce y cremoso con notas de vainilla, flores suaves y frutas delicadas. Un aroma tierno y encantador.</p>
+            <p class="precio">RD$ 2,250</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20quiero%20pedir%20Lattafa%20Yara" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://perfumartevip.com/wp-content/uploads/2023/01/Yara-Moi-de-Lattafa-100ml.png" alt="Lattafa Yara Moi">
+            <h3>Lattafa Yara Moi</h3>
+            <p class="descripcion">Dulce, frutal y gourmand, con un toque de caramelo y frutas jugosas. Ideal para mujeres modernas e irresistibles.</p>
+            <p class="precio">RD$ 2,250</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20quiero%20pedir%20Lattafa%20Yara%20Moi" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://i.ebayimg.com/images/g/OKoAAOSwLClm4Jk2/s-l1200.png" alt="Lattafa Her Confession">
+            <h3>Lattafa Her Confession</h3>
+            <p class="descripcion">Floral cálido con jazmín y rosas, acompañado de un fondo amaderado que le da sofisticación.</p>
+            <p class="precio">RD$ 3,150</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20quiero%20pedir%20Lattafa%20Her%20Confession" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://i0.wp.com/mezclandoaromas.com/wp-content/uploads/2024/08/IMG_20240820_131809-scaled-2.jpg?fit=1920%2C2560&ssl=1" alt="Lattafa Yara Candy">
+            <h3>Lattafa Yara Candy</h3>
+            <p class="descripcion">Ultra dulce y frutal, como una explosión de confites y frutas tropicales. Ideal para mujeres divertidas y atrevidas.</p>
+            <p class="precio">RD$ 2,950</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20quiero%20pedir%20Lattafa%20Yara%20Candy" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://i.ebayimg.com/images/g/yFoAAOSw0Axmg~fy/s-l1200.jpg" alt="Afnan 9pm Pour Femme">
+            <h3>Afnan 9pm Pour Femme</h3>
+            <p class="descripcion">Dulce, afrutado y floral, con notas de frutas rojas y flores blancas. Fragancia sofisticada y seductora.</p>
+            <p class="precio">RD$ 2,400</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20quiero%20pedir%20Afnan%209pm%20Pour%20Femme" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://glamourparfums.com/cdn/shop/files/D_Q_NP_994595-MLU73213157231_122023-O.webp?v=1722976854&width=1445" alt="Afnan 9am pour Femme">
+            <h3>Afnan 9am pour Femme</h3>
+            <p class="descripcion">Fresco y delicadamente floral, con toques cítricos y flores blancas. Ideal para el día a día.</p>
+            <p class="precio">RD$ 2,400</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20quiero%20pedir%20Afnan%209am%20pour%20Femme" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://perfumearabemexico.com/cdn/shop/files/Diseno-sin-titulo-_4.webp?v=1744911167" alt="Armaf Club de Nuit Woman">
+            <h3>Armaf Club de Nuit Woman</h3>
+            <p class="descripcion">Frutal y floral, con frutas jugosas y flores suaves que crean un aroma elegante y femenino.</p>
+            <p class="precio">RD$ 2,250</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20quiero%20pedir%20Armaf%20Club%20de%20Nuit%20Woman" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://glamourparfums.com/cdn/shop/files/Sillage_4.webp?v=1728491201&width=1445" alt="Armaf Club de Nuit Sillage">
+            <h3>Armaf Club de Nuit Sillage</h3>
+            <p class="descripcion">Dulce y floral, con un toque sofisticado que deja una estela elegante y memorable.</p>
+            <p class="precio">RD$ 2,700</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20quiero%20pedir%20Armaf%20Club%20de%20Nuit%20Sillage" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://armaf.com/cdn/shop/files/1_780x933_7ac19130-6d86-437b-a0c6-c863fcca7b5f.jpg?v=1722226896" alt="Armaf Club de Nuit Precieux 1">
+            <h3>Armaf Club de Nuit Precieux 1</h3>
+            <p class="descripcion">Floral dulce, con vainilla y flores blancas que transmiten sofisticación. Ideal para mujeres elegantes.</p>
+            <p class="precio">RD$ 3,950</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20quiero%20pedir%20Armaf%20Club%20de%20Nuit%20Precieux%201" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://perfumeoriental.com/cdn/shop/files/wf-barakkat-rouge-540.jpg?v=1738581745&width=1445" alt="Barakat Rouge 540">
+            <h3>Barakat Rouge 540</h3>
+            <p class="descripcion">Aroma ambarado dulce con matices de azúcar caramelizada y maderas finas. Luminoso y moderno.</p>
+            <p class="precio">RD$ 2,150</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20quiero%20pedir%20Barakat%20Rouge%20540" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://images-cdn.ubuy.qa/6512044161c4386b1030716b-fragrance-world-barakkat-rouge-540.jpg" alt="Barakkat Rouge 540 Red">
+            <h3>Barakkat Rouge 540 Red</h3>
+            <p class="descripcion">Versión intensa: notas ambaradas rojas, dulzor cálido y maderas especiadas. Llamativo y elegante.</p>
+            <p class="precio">RD$ 2,150</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20quiero%20pedir%20Barakkat%20Rouge%20540%20Red" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://yiyiperfumesrd.com/wp-content/uploads/2025/01/35df98ba-c13e-4f03-8488-bc3dddd61fed.jpg" alt="Orientica Amber Rouge">
+            <h3>Orientica Amber Rouge</h3>
+            <p class="descripcion">Fragancia cálida y envolvente con tonos de ámbar dulce y elegancia refinada.</p>
+            <p class="precio">RD$ 4,350</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20quiero%20pedir%20Orientica%20Amber%20Rouge" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://www.orientica.co.uk/cdn/shop/products/Oud-Saffron-Test-Listing-02_1024x1024.jpg?v=1675091875" alt="Orientica Oud Saffron">
+            <h3>Orientica Oud Saffron</h3>
+            <p class="descripcion">Combinación equilibrada de oud suave y azafrán especiado, con un fondo dulce y elegante.</p>
+            <p class="precio">RD$ 4,350</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20quiero%20pedir%20Orientica%20Oud%20Saffron" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://i.pinimg.com/736x/b0/ab/c7/b0abc7ceadc0e98338855fb4ee40ce5c.jpg" alt="Orientica Royal Amber">
+            <h3>Orientica Royal Amber</h3>
+            <p class="descripcion">Aroma amaderado dulce con toques de vainilla brillante. Sofisticado, cálido y altamente elegante.</p>
+            <p class="precio">RD$ 4,350</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20quiero%20pedir%20Orientica%20Royal%20Amber" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://aromatica.cr/cdn/shop/files/Decant-Velvet-Gold-unisex-Aromatica-CR-453475089.jpg?v=1753197398" alt="Orientica Velvet Gold">
+            <h3>Orientica Velvet Gold</h3>
+            <p class="descripcion">Fragancia femenina y cremosa con vainilla dorada y flores suaves. Lujosa y envolvente.</p>
+            <p class="precio">RD$ 4,600</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20quiero%20pedir%20Orientica%20Velvet%20Gold" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://beautysupplyhn.com/cdn/shop/files/Disenosintitulo_56.png?v=1735667183" alt="Lattafa Bade'e Al Oud Noble Blush">
+            <h3>Lattafa Bade'e Al Oud Noble Blush</h3>
+            <p class="descripcion">Rosa aterciopelada con vainilla cremosa y maderas suaves. Elegante, delicado y moderno.</p>
+            <p class="precio">RD$ 2,950</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20quiero%20pedir%20Lattafa%20Bade'e%20Al%20Oud%20Noble%20Blush" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://aromatica.cr/cdn/shop/files/Game-Of-Spade-Moon-EDP-unisex-Aromatica-CR-451543069.png?v=1750535532" alt="Jo Milano Game Of Spades Moon">
+            <h3>Jo Milano Game Of Spades Moon</h3>
+            <p class="descripcion">Perfume dulce y etéreo con acordes florales fríos. Sensual, misterioso y perfecto para la noche.</p>
+            <p class="precio">RD$ 4,800</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20quiero%20pedir%20Jo%20Milano%20Game%20Of%20Spades%20Moon" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://yauras.cl/cdn/shop/files/AntonioBanderasMediterraneo-2025-03-24T115412.179_700x700.jpg?v=1761056775" alt="Jo Milano Game Of Spades Diamond">
+            <h3>Jo Milano Game Of Spades Diamond</h3>
+            <p class="descripcion">Aroma floral-frutal brillante, dulce y cristalino. Femenino, radiante y sofisticado.</p>
+            <p class="precio">RD$ 4,800</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20quiero%20pedir%20Jo%20Milano%20Game%20Of%20Spades%20Diamond" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://www.intenseoud.com/cdn/shop/files/5_13fb3d5a-c3d2-4ac5-852e-778e5d6cd64f.webp?v=1760137208" alt="Jo Milano Game Of Spades Queen">
+            <h3>Jo Milano Game Of Spades Queen</h3>
+            <p class="descripcion">Combinación de frutas dulces y flores modernas. Femenino, vibrante y juvenil.</p>
+            <p class="precio">RD$ 4,250</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20quiero%20pedir%20Jo%20Milano%20Game%20Of%20Spades%20Queen" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://perfumescardales.com.ar/wp-content/uploads/2024/09/ace-ruby-3.jpg" alt="Jo Milano Game Of Spades Ruby">
+            <h3>Jo Milano Game Of Spades Ruby</h3>
+            <p class="descripcion">Rutas rojas dulces con un fondo floral cálido. Atractivo, delicado y luminoso.</p>
+            <p class="precio">RD$ 4,800</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20quiero%20pedir%20Jo%20Milano%20Game%20Of%20Spades%20Ruby" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://yauras.cl/cdn/shop/files/AntonioBanderasMediterraneo-2025-03-24T120336.226_700x700.jpg?v=1761051620" alt="Jo Milano Game Of Spades Rouge">
+            <h3>Jo Milano Game Of Spades Rouge</h3>
+            <p class="descripcion">Dulzor ámbar rojo con notas amaderadas suaves. Elegante, sensual y sofisticado.</p>
+            <p class="precio">RD$ 4,400</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20quiero%20pedir%20Jo%20Milano%20Game%20Of%20Spades%20Rouge" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://invictosperfumeria.com/wp-content/uploads/2025/01/ODYSSEY-SPECTRA-2-scaled.jpg" alt="Armaf Odyssey Spectra">
+            <h3>Armaf Odyssey Spectra</h3>
+            <p class="descripcion">Aroma frutal dulce con toques limpios y modernos. Versátil, juvenil y equilibrado.</p>
+            <p class="precio">RD$ 2,750</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20quiero%20pedir%20Armaf%20Odyssey%20Spectra" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://filledwithbarakah.com/cdn/shop/files/IMG-7046_1024x1024@2x.jpg?v=1740156249" alt="Armaf Odyssey Candee">
+            <h3>Armaf Odyssey Candee</h3>
+            <p class="descripcion">Fragancia dulce tipo golosina con frutas intensas y vainilla cremosa. Divertida y encantadora.</p>
+            <p class="precio">RD$ 2,750</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20quiero%20pedir%20Armaf%20Odyssey%20Candee" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://nacosofficial.com/cdn/shop/files/813oim7PSgL._SL1500.jpg?v=1720426786&width=1946" alt="Armaf Club de Nuit Intense Woman">
+            <h3>Armaf Club de Nuit Intense Woman</h3>
+            <p class="descripcion">Rosa profunda con pachuli y almizcle dulce. Elegante, fuerte y de presencia marcada.</p>
+            <p class="precio">RD$ 2,450</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20quiero%20pedir%20Armaf%20Club%20de%20Nuit%20Intense%20Woman" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://krizrealestudio.com/cdn/shop/files/untol-1-a44f1fceb42ff8d2fc17219120938089-1024-1024.jpg?v=1729876453" alt="Armaf Club de Nuit Untold">
+            <h3>Armaf Club de Nuit Untold</h3>
+            <p class="descripcion">Ámbar dulce cristalino con maderas suaves. Refinado, moderno y de excelente proyección.</p>
+            <p class="precio">RD$ 2,950</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20quiero%20pedir%20Armaf%20Club%20de%20Nuit%20Untold" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://www.myperfumeshop.co.nz/cdn/shop/files/Armaf_Club_De_Nuit_Imperial_EDP_For_Women_-_Google_Search_-_51.webp?v=1698851787&width=960" alt="Armaf Club de Nuit Imperiale">
+            <h3>Armaf Club de Nuit Imperiale</h3>
+            <p class="descripcion">Aroma frutal rosado con flores delicadas y vainilla suave. Lujoso y equilibrado.</p>
+            <p class="precio">RD$ 2,950</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20quiero%20pedir%20Armaf%20Club%20de%20Nuit%20Imperiale" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+    </div>
+</div>
+<script>
+const searchInput = document.getElementById("searchInput");
+const cards = document.querySelectorAll(".card");
+
+searchInput.addEventListener("keyup", function() {
+    let filter = searchInput.value.toLowerCase();
+
+    cards.forEach(card => {
+        let text = card.innerText.toLowerCase();
+
+        if (text.includes(filter)) {
+            card.style.display = "flex";
+        } else {
+            card.style.display = "none";
+        }
+    });
+});
+</script>
+</body>
+</html>

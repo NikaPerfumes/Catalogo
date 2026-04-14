@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colección | Nika Perfumes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        :root { --oro: #d4af37; --negro: #111; --blanco: #fff; --gris: #222; --oro-suave: #e6cc80; }
+        * { box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; background: var(--negro); color: var(--blanco); margin: 0; }
+        
+        /* Navbar adaptable */
+        .navbar { padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--oro); position: sticky; top: 0; background: var(--negro); z-index: 1000; }
+        .navbar a { color: var(--oro); text-decoration: none; font-weight: bold; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
+        
+        .container { padding: 40px 8%; max-width: 1400px; margin: auto; }
+        h2 { font-family: 'Playfair Display', serif; font-size: 3rem; text-align: center; margin-bottom: 40px; color: var(--oro); letter-spacing: 2px; }
+
+        /* Cuadrícula Inteligente: 3 o 4 columnas en laptop, 1 o 2 en celular */
+        .grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
+            gap: 30px; 
+        }
+
+        .card { 
+            background: var(--gris); 
+            padding: 25px; 
+            border-radius: 12px; 
+            text-align: center; 
+            transition: transform 0.3s ease, border-color 0.3s ease; 
+            border: 1px solid rgba(212, 175, 55, 0.1); 
+            display: flex;
+            flex-direction: column;
+        }
+        .card:hover { border-color: var(--oro); transform: translateY(-10px); }
+
+        .card img { 
+            width: 100%; 
+            height: 250px; /* Tamaño ideal para laptop */
+            object-fit: cover; 
+            border-radius: 8px; 
+            margin-bottom: 20px; 
+        }
+
+        .card h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 10px; color: var(--blanco); }
+        
+        .card .descripcion { 
+            font-size: 0.9rem; 
+            color: #bbb; 
+            font-weight: 300; 
+            line-height: 1.6; 
+            margin-bottom: 20px; 
+            flex-grow: 1;
+        }
+
+        .card .precio { color: var(--oro); font-weight: bold; font-size: 1.3rem; margin-bottom: 20px; }
+
+        .btn-ws { 
+            background: #25d366; 
+            color: white; 
+            padding: 12px 20px; 
+            text-decoration: none; 
+            border-radius: 50px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            gap: 10px; 
+            font-weight: bold; 
+            transition: background 0.3s;
+        }
+        .btn-ws:hover { background: #1ebe57; }
+
+        /* Ajustes específicos para Celulares */
+        @media (max-width: 768px) {
+            .container { padding: 30px 5%; }
+            h2 { font-size: 2.2rem; }
+            .grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 15px; }
+            .card { padding: 15px; }
+            .card img { height: 180px; margin-bottom: 12px; }
+            .card h3 { font-size: 1.1rem; }
+            .card .descripcion { font-size: 0.8rem; margin-bottom: 15px; }
+            .card .precio { font-size: 1.1rem; }
+            .btn-ws { font-size: 0.85rem; padding: 10px; }
+        }
+
+        /* Ajuste para pantallas muy pequeñas */
+        @media (max-width: 400px) {
+            .grid { grid-template-columns: 1fr; }
+        }
+        /* Barra de búsqueda */
+.search-container {
+    width: 100%;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: center;
+}
+
+.search-box {
+    width: 100%;
+    max-width: 500px;
+    position: relative;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 12px 45px 12px 15px;
+    border-radius: 50px;
+    border: 1px solid var(--oro);
+    background: var(--gris);
+    color: var(--blanco);
+    font-size: 0.95rem;
+    outline: none;
+}
+
+.search-box span {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--oro);
+}
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <a href="index.html">← Volver al Inicio</a>
+    <span style="letter-spacing: 3px; color: var(--oro); font-weight: bold;">NIKA PERFUMES</span>
+    <div></div>
+</div>
+<div class="search-container">
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Buscar perfume...">
+        <span>🔍</span>
+    </div>
+</div>
+
+<div class="container">
+    <h2>Nuestra Colección Para Caballeros</h2>
+    <div class="grid">
+        <div class="card">
+            <img src="https://perfugroupar.vtexassets.com/arquivos/ids/214335-800-auto?v=638708218182430000&width=800&height=auto&aspect=true" alt="Lattafa Asad Zanzibar">
+            <h3>Lattafa Asad Zanzibar</h3>
+            <p class="descripcion">Fresco y amaderado, con lavanda, especias y un toque cremoso de coco. Perfecto para hombres modernos que buscan un aroma elegante y fresco para el día.</p>
+            <p class="precio">RD$ 2,450</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20el%20Lattafa%20Asad%20Zanzibar" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://m.media-amazon.com/images/I/61vMhElZSJL._AC_UF350,350_QL80_.jpg" alt="Lattafa Asad">
+            <h3>Lattafa Asad</h3>
+            <p class="descripcion">Intenso y amaderado con oud y vainilla, dejando una sensación cálida y poderosa. Ideal para hombres seguros que buscan un perfume sofisticado para la noche.</p>
+            <p class="precio">RD$ 2,250</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20el%20Lattafa%20Asad" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://m.media-amazon.com/images/I/81udCMStINL._SL1500_.jpg" alt="Lattafa Fahkar">
+            <h3>Lattafa Fahkar</h3>
+            <p class="descripcion">Profundo y cálido, con cuero, oud y especias suaves. Un aroma masculino, elegante y envolvente, ideal para ocasiones especiales.</p>
+            <p class="precio">RD$ 2,150</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20el%20Lattafa%20Fahkar" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://lookalyfe.com/cdn/shop/files/Look-Alyfe-Lattafa-Fakhar-Gold-Extrait-Eau-de-Parf-6463.png?v=1737421482&width=1000" alt="Lattafa Fakhar Gold">
+            <h3>Lattafa Fakhar Gold</h3>
+            <p class="descripcion">Amaderado y dulce con vainilla y ámbar. Una fragancia sofisticada para hombres que quieren destacar con un aroma elegante y moderno.</p>
+            <p class="precio">RD$ 2,150</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20el%20Lattafa%20Fakhar%20Gold" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://www.duneperfumes.com.au/cdn/shop/files/khamrah-qahwa-100ml-edp-lattafa-963174.jpg?v=1750994272" alt="Lattafa Khamrah Qahwa">
+            <h3>Lattafa Khamrah Qahwa</h3>
+            <p class="descripcion">Aromas de café y especias con un fondo amaderado. Ideal para hombres que buscan un perfume cálido y acogedor, con carácter y estilo.</p>
+            <p class="precio">RD$ 2,500</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20el%20Lattafa%20Khamrah%20Qahwa" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://m.media-amazon.com/images/I/71qBZRAqOKL._AC_UF350,350_QL80_.jpg" alt="Lattafa Bade'e Al Oud Amethyst">
+            <h3>Lattafa Bade'e Al Oud Amethyst</h3>
+            <p class="descripcion">Oud intenso con matices florales y ambarados. Perfecto para hombres que quieren un aroma lujoso, sofisticado y duradero.</p>
+            <p class="precio">RD$ 1,950</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20el%20Lattafa%20Bade'e%20Al%20Oud%20Amethyst" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://m.media-amazon.com/images/I/61CZPc2+NXL._AC_UF350,350_QL80_.jpg" alt="Lattafa Bade'e Al Oud Oud For Glory">
+            <h3>Lattafa Bade'e Al Oud Oud For Glory</h3>
+            <p class="descripcion">Oud profundo y potente, con notas ahumadas y amaderadas. Ideal para ocasiones especiales o nocturnas.</p>
+            <p class="precio">RD$ 2,150</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20el%20Lattafa%20Bade'e%20Al%20Oud%20Oud%20For%20Glory" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://www.duneperfumes.com.au/cdn/shop/files/badee-al-oud-sublime-100m-edp-lattafa-147576.jpg?v=1750994224" alt="Lattafa Bade'e Al Oud Sublime">
+            <h3>Lattafa Bade'e Al Oud Sublime</h3>
+            <p class="descripcion">Oud combinado con especias y dulzor, dejando un aroma elegante y envolvente. Perfecto para hombres seguros y modernos.</p>
+            <p class="precio">RD$ 2,150</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20el%20Lattafa%20Bade'e%20Al%20Oud%20Sublime" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://m.media-amazon.com/images/I/71luMCs9ruL._AC_UF350,350_QL80_.jpg" alt="Lattafa Bade'e Al Oud Honor y Glory">
+            <h3>Lattafa Bade'e Al Oud Honor y Glory</h3>
+            <p class="descripcion">Amaderado, cálido y sofisticado, con oud y ámbar. Una fragancia poderosa y elegante para hombres que buscan destacar.</p>
+            <p class="precio">RD$ 2,350</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20el%20Lattafa%20Bade'e%20Al%20Oud%20Honor%20y%20Glory" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://m.media-amazon.com/images/I/71-2OSH31oL._AC_UF350,350_QL80_.jpg" alt="Lattafa Emeer">
+            <h3>Lattafa Emeer</h3>
+            <p class="descripcion">Amaderado y fresco con ligeras especias. Ideal para hombres que quieren un perfume versátil y moderno.</p>
+            <p class="precio">RD$ 2,800</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20el%20Lattafa%20Emeer" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+        <div class="card">
+            <img src="https://princesscosmeticsqa.com/cdn/shop/files/lattafa-his-confession-100ml-ltaf-aaatrafh-2849650.jpg?crop=center&height=550&v=1758719239&width=550" alt="Lattafa His Confession">
+            <h3>Lattafa His Confession</h3>
+            <p class="descripcion">Fresco y especiado, con notas cítricas y amaderadas. Perfecto para hombres que buscan un aroma elegante, fresco y sofisticado.</p>
+            <p class="precio">RD$ 3,150</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20el%20Lattafa%20His%20Confession" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://deenandnoor.com/cdn/shop/files/hawawas.webp?v=1727036904&width=1445" alt="Rasasi Hawas For Him">
+            <h3>Rasasi Hawas For Him</h3>
+            <p class="descripcion">Fresco, afrutado y acuático con un toque especiado. Un perfume juvenil y seductor, ideal para el día o salidas casuales.</p>
+            <p class="precio">RD$ 2,750</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20el%20Rasasi%20Hawas%20For%20Him" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://cdn2.jomashop.com/media/catalog/product/cache/0ee3019724ce73007b606b54ba535a23/r/a/rasasi-mens-hawas-black-edp-spray-33-oz-100ml-fragrances-614514331033_3.jpg?width=546&height=546" alt="Rasasi Hawas Black">
+            <h3>Rasasi Hawas Black</h3>
+            <p class="descripcion">Intenso y amaderado con especias y dulzor. Perfecto para hombres modernos que buscan un aroma misterioso y nocturno.</p>
+            <p class="precio">RD$ 4,000</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20el%20Rasasi%20Hawas%20Black" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://momperfume.in/cdn/shop/files/rn-image_picker_lib_temp_72480dec-1714-4492-89a5-027d5c2ca5b3.jpg?v=1754413753&width=1445" alt="Rasasi Hawas For Ice">
+            <h3>Rasasi Hawas For Ice</h3>
+            <p class="descripcion">Muy fresco, frutal y acuático. Ideal para hombres activos que buscan un perfume ligero y veraniego.</p>
+            <p class="precio">RD$ 3,300</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20el%20Rasasi%20Hawas%20For%20Ice" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://labelleperfumes.com/cdn/shop/files/afnan-9-pm-ad4_800x.webp?v=1686692859" alt="Afnan 9pm For Men">
+            <h3>Afnan 9pm For Men</h3>
+            <p class="descripcion">Dulce, especiado y cálido, con vainilla y pachulí. Aroma seductor, elegante y moderno, perfecto para la noche.</p>
+            <p class="precio">RD$ 2,350</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20el%20Afnan%209pm%20For%20Men" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://perfumartevip.com/wp-content/uploads/2023/08/9am-Dive-de-Afnan-100ml-scaled.webp" alt="Afnan 9AM Dive">
+            <h3>Afnan 9AM Dive</h3>
+            <p class="descripcion">Fresco y cítrico con notas acuáticas. Ideal para hombres activos que buscan un perfume ligero y revitalizante.</p>
+            <p class="precio">RD$ 2,450</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20el%20Afnan%209AM%20Dive" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://m.media-amazon.com/images/I/61G8kdrsUHL._AC_UF350,350_QL80_.jpg" alt="Afnan 9AM For Men">
+            <h3>Afnan 9AM For Men</h3>
+            <p class="descripcion">Aromático y fresco con especias ligeras. Versátil y elegante, perfecto para el día a día.</p>
+            <p class="precio">RD$ 2,400</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20el%20Afnan%209AM%20For%20Men" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://tripletraders.com/cdn/shop/files/s-l1200_acf94ee0-787f-4932-87db-0268ff836d42_1200x1200.jpg?v=1757446156" alt="Afnan 9PM Rebel">
+            <h3>Afnan 9PM Rebel</h3>
+            <p class="descripcion">Dulce y especiado con carácter moderno. Perfecto para hombres jóvenes, atrevidos y con estilo.</p>
+            <p class="precio">RD$ 2,950</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20el%20Afnan%209PM%20Rebel" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://wholesale.intenseoud.com/cdn/shop/files/5_6fb9056e-1ead-4c25-82ff-44d87ac0c5f3.jpg?v=1728145491" alt="Armaf Odyssey Homme White">
+            <h3>Armaf Odyssey Homme White Edition</h3>
+            <p class="descripcion">Fresco y limpio, con notas cítricas y amaderadas. Aroma moderno y elegante para el día.</p>
+            <p class="precio">RD$ 2,450</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20el%20Armaf%20Odyssey%20Homme%20White" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://aromatica.cr/cdn/shop/files/Decant-Odyssey-Homme-para-hombre-Arom_tica-CR-366231310.webp?v=1741923008" alt="Armaf Odyssey Homme">
+            <h3>Armaf Odyssey Homme</h3>
+            <p class="descripcion">Amaderado y especiado, elegante y duradero. Ideal para hombres que buscan sofisticación y estilo.</p>
+            <p class="precio">RD$ 2,450</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20el%20Armaf%20Odyssey%20Homme" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://arlagt.com/cdn/shop/files/43.png?v=1744269334" alt="Armaf Odyssey Mega">
+            <h3>Armaf Odyssey Mega Limited Edition</h3>
+            <p class="descripcion">Oud intenso y especiado. Perfume lujoso para ocasiones especiales.</p>
+            <p class="precio">RD$ 2,450</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20el%20Armaf%20Odyssey%20Mega" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://m.media-amazon.com/images/I/61aSrmuwhkL._AC_UF350,350_QL80_.jpg" alt="Armaf Odyssey Aoud">
+            <h3>Armaf Odyssey Aoud</h3>
+            <p class="descripcion">Oud profundo y amaderado. Ideal para hombres que buscan un aroma potente y distinguido.</p>
+            <p class="precio">RD$ 2,550</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20el%20Armaf%20Odyssey%20Aoud" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://fragrances.com.ng/media/catalog/product/cache/0daeb07bb1d294c1f281fab47369d56a/a/r/armaf_odyssey_wild_one_gold_edition_edp_100ml-5.jpeg" alt="Armaf Odyssey Wild One Gold">
+            <h3>Armaf Odyssey Wild One Gold Edition</h3>
+            <p class="descripcion">Amaderado y dulce con toque especiado. Aroma moderno y atractivo para la noche.</p>
+            <p class="precio">RD$ 2,550</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20el%20Armaf%20Odyssey%20Wild%20One" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://arabia.com.co/cdn/shop/files/arabia-al-haramain-amber-oud-rouge-edp-600918.png?v=1717747445" alt="Al Haramain Amber Oud Rouge">
+            <h3>Al Haramain Amber Oud Rouge</h3>
+            <p class="descripcion">Cálido, amaderado y especiado con un toque de azafrán. Perfecto para hombres sofisticados y elegantes.</p>
+            <p class="precio">RD$ 3,150</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20el%20Al%20Haramain%20Amber%20Oud%20Rouge" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://acdn-us.mitiendanube.com/stores/002/085/680/products/whatsapp-image-2024-11-15-at-15-49-41-923f797852e392a4e217316965952532-1024-1024.jpeg" alt="Al Haramain Amber Oud Gold">
+            <h3>Al Haramain Amber Oud Gold Edition</h3>
+            <p class="descripcion">Oud y ámbar, cálido y elegante. Ideal para quienes buscan un perfume lujoso y duradero.</p>
+            <p class="precio">RD$ 2,850</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20el%20Al%20Haramain%20Amber%20Oud%20Gold" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+        <div class="card">
+            <img src="https://aztra.pe/cdn/shop/files/resizedImg_1000x1000_3_7c9b12e1-9aa0-494b-b805-bc7244dc1841.jpg?v=1737735496&width=1000" alt="Al Haramain Amber Oud Aqua Dubai">
+            <h3>Al Haramain Amber Oud Aqua Dubai</h3>
+            <p class="descripcion">Fresco, acuático y amaderado. Aroma ligero y moderno para el día.</p>
+            <p class="precio">RD$ 3,300</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20el%20Al%20Haramain%20Amber%20Oud%20Aqua%20Dubai" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://alharamainperfumes.co.uk/cdn/shop/files/Dubai-Night-Post.jpg?v=1731322835&width=1200" alt="Al Haramain Amber Oud Dubai Night">
+            <h3>Al Haramain Amber Oud Dubai Night</h3>
+            <p class="descripcion">Oud profundo y especiado, intenso para la noche.</p>
+            <p class="precio">RD$ 3,300</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20el%20Al%20Haramain%20Amber%20Oud%20Dubai%20Night" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://hiddensamples.com/cdn/shop/files/al-haramain-amber-oud-carbon-edition-edp-masculine-fresh-perfume_jpg.jpg?v=1749924776" alt="Al Haramain Amber Oud Carbon Edition">
+            <h3>Al Haramain Amber Oud Carbon Edition</h3>
+            <p class="descripcion">Amaderado y especiado con toque ahumado. Aroma elegante y potente.</p>
+            <p class="precio">RD$ 3,100</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20el%20Al%20Haramain%20Amber%20Oud%20Carbon%20Edition" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://m.media-amazon.com/images/I/71D658YaZ2L._AC_UF350,350_QL80_.jpg" alt="Al Haramain Amber Oud Black Edition">
+            <h3>Al Haramain Amber Oud Black Edition</h3>
+            <p class="descripcion">Intenso con oud, ámbar y especias fuertes. Ideal para noches y ocasiones especiales.</p>
+            <p class="precio">RD$ 3,150</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20el%20Al%20Haramain%20Amber%20Oud%20Black%20Edition" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://invictosperfumeria.com/wp-content/uploads/2024/12/HARAMAIN-AMBER-OUD-PRIVATE-EDITION-AL-HARAMAIN-1-1.jpg" alt="Al Haramain Amber Oud Private Edition">
+            <h3>Al Haramain Amber Oud Private Edition</h3>
+            <p class="descripcion">Amaderado, sofisticado y elegante con oud y ámbar.</p>
+            <p class="precio">RD$ 3,400</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20el%20Al%20Haramain%20Amber%20Oud%20Private%20Edition" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://www.intenseoud.com/cdn/shop/files/Untitleddesign-2023-06-29T103622.420.png?v=1688053182" alt="Al Haramain Amber Oud Bleu Edition">
+            <h3>Al Haramain Amber Oud Bleu Edition</h3>
+            <p class="descripcion">Fresco, cítrico y amaderado. Perfecto para el día y climas cálidos.</p>
+            <p class="precio">RD$ 2,900</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20el%20Al%20Haramain%20Amber%20Oud%20Bleu%20Edition" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://m.media-amazon.com/images/I/81f0MO8mrBL._AC_UF1000,1000_QL80_.jpg" alt="Al Haramain Amber Oud Ruby Edition">
+            <h3>Al Haramain Amber Oud Ruby Edition</h3>
+            <p class="descripcion">Intenso, cálido con oud y matices dulces. Aroma lujoso para hombres confiados.</p>
+            <p class="precio">RD$ 3,150</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20el%20Al%20Haramain%20Amber%20Oud%20Ruby%20Edition" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://compuboutique.com/cdn/shop/files/Club-de-Nuit-Man-by-Armaf-Eau-de-Parfum_1800x.jpg?v=1719618817" alt="Armaf Club de Nuit Man">
+            <h3>Armaf Club de Nuit Man</h3>
+            <p class="descripcion">Cítrico y amaderado, fresco e intenso. Ideal para hombres activos y modernos.</p>
+            <p class="precio">RD$ 2,600</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20el%20Armaf%20Club%20de%20Nuit%20Man" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://m.media-amazon.com/images/I/71ZOWfpOC7L._AC_UF350,350_QL80_.jpg" alt="Armaf Club de Nuit Urban Man Elixir">
+            <h3>Armaf Club de Nuit Urban Man Elixir</h3>
+            <p class="descripcion">Fresco y aromático con especias suaves. Aroma versátil para el día o la noche.</p>
+            <p class="precio">RD$ 2,950</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20el%20Armaf%20Club%20de%20Nuit%20Urban%20Man%20Elixir" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://disfragancias.com/cdn/shop/files/armaf.png?v=1725720567" alt="Armaf Club de Nuit Intense Man">
+            <h3>Armaf Club de Nuit Intense Man</h3>
+            <p class="descripcion">Amaderado, especiado y cítrico, muy intenso y duradero. Perfecto para la noche.</p>
+            <p class="precio">RD$ 2,350</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20el%20Armaf%20Club%20de%20Nuit%20Intense%20Man" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://www.perfumenetwork.in/cdn/shop/files/Armaf_Club_de_Nuit_Iconic_Eau_de_Parfum.jpg?v=1724088458" alt="Armaf Club de Nuit Iconic">
+            <h3>Armaf Club de Nuit Iconic</h3>
+            <p class="descripcion">Amaderado y afrutado con especias y notas cítricas. Aroma moderno y masculino.</p>
+            <p class="precio">RD$ 2,950</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20el%20Armaf%20Club%20de%20Nuit%20Iconic" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://perfumepalace.pk/wp-content/uploads/83952c3cbd4950f45a3371989483a84a.jpg" alt="Armaf Club de Nuit Milestone">
+            <h3>Armaf Club de Nuit Milestone</h3>
+            <p class="descripcion">Amaderado y especiado con un toque elegante de vainilla. Ideal para hombres sofisticados.</p>
+            <p class="precio">RD$ 2,500</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20el%20Armaf%20Club%20de%20Nuit%20Milestone" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://perfumeoriental.com/cdn/shop/files/wf-barakkat-rouge-540.jpg?v=1738581745&width=1445" alt="Barakkat Rouge 540">
+            <h3>Barakkat Rouge 540</h3>
+            <p class="descripcion">Aroma ambarado dulce con matices de azúcar caramelizada y maderas finas. Elegante, luminoso y moderno.</p>
+            <p class="precio">RD$ 2,150</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20el%20Barakkat%20Rouge%20540" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://images-cdn.ubuy.qa/6512044161c4386b1030716b-fragrance-world-barakkat-rouge-540.jpg" alt="Barakkat Rouge 540 Red">
+            <h3>Barakkat Rouge 540 Red</h3>
+            <p class="descripcion">Versión más intensa del clásico 540: notas ambaradas rojas, dulzor cálido y maderas especiadas. Sofisticado y llamativo.</p>
+            <p class="precio">RD$ 2,150</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20el%20Barakkat%20Rouge%20540%20Red" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://yiyiperfumesrd.com/wp-content/uploads/2025/01/35df98ba-c13e-4f03-8488-bc3dddd61fed.jpg" alt="Orientica Amber Rouge">
+            <h3>Orientica Amber Rouge</h3>
+            <p class="descripcion">Fragancia cálida y envolvente con tonos de ámbar dulce y elegancia refinada. Muy parecida al estilo Baccarat.</p>
+            <p class="precio">RD$ 4,350</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20el%20Orientica%20Amber%20Rouge" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://www.orientica.co.uk/cdn/shop/products/Oud-Saffron-Test-Listing-02_1024x1024.jpg?v=1675091875" alt="Orientica Oud Saffron">
+            <h3>Orientica Oud Saffron</h3>
+            <p class="descripcion">Combinación equilibrada de oud suave y azafrán especiado, con un fondo dulce y elegante.</p>
+            <p class="precio">RD$ 4,350</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20el%20Orientica%20Oud%20Saffron" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://i.pinimg.com/736x/b0/ab/c7/b0abc7ceadc0e98338855fb4ee40ce5c.jpg" alt="Orientica Royal Amber">
+            <h3>Orientica Royal Amber</h3>
+            <p class="descripcion">Aroma amaderado dulce con toques de vainilla brillante. Sofisticado, cálido y altamente elegante.</p>
+            <p class="precio">RD$ 4,350</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20el%20Orientica%20Royal%20Amber" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://perfumescardales.com.ar/wp-content/uploads/2025/10/yellow-1.jpg" alt="Jo Milano Game of Spades Yellow Sapphire">
+            <h3>Jo Milano Game of Spades Yellow Sapphire</h3>
+            <p class="descripcion">Aroma fresco y vibrante con cítricos energéticos y especias suaves. Limpio y juvenil.</p>
+            <p class="precio">RD$ 4,800</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20el%20Jo%20Milano%20Game%20of%20Spades%20Yellow%20Sapphire" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://yauras.cl/cdn/shop/files/AntonioBanderasMediterraneo-2025-03-24T115541.259_700x700.jpg?v=1761056766" alt="Jo Milano Game of Spades Gold">
+            <h3>Jo Milano Game of Spades Gold</h3>
+            <p class="descripcion">Fragancia dulce y fresca tipo Invictus, con ámbar moderno y un toque deportivo.</p>
+            <p class="precio">RD$ 4,800</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20el%20Jo%20Milano%20Game%20of%20Spades%20Gold" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://perfumearabemexico.com/cdn/shop/files/Inspiradoen_42.webp?v=1756779636" alt="Jo Milano Game Of Spades Boston">
+            <h3>Jo Milano Game Of Spades Boston</h3>
+            <p class="descripcion">Aroma amaderado fresco, limpio y profesional. Perfecto para uso diario y oficina.</p>
+            <p class="precio">RD$ 4,800</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20el%20Jo%20Milano%20Game%20Of%20Spades%20Boston" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+        <div class="card">
+            <img src="https://aromatica.cr/cdn/shop/files/Game-Of-Spade-Moon-EDP-unisex-Aromatica-CR-451543069.png?v=1750535532" alt="Jo Milano Moon">
+            <h3>Jo Milano Game Of Spades Moon</h3>
+            <p class="descripcion">Perfume dulce y etéreo con acordes florales fríos. Sensual, misterioso y perfecto para la noche.</p>
+            <p class="precio">RD$ 4,800</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20Jo%20Milano%20Moon" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://cdn11.bigcommerce.com/s-wdsphrgikz/images/stencil/1920x1920/products/40479/58807/Jo-Milano-Game-Of-Spades-Full-House-Eau-de-Parfum-Fragrance-Unisex-850051043095_58711__73859.1756270828.jpg?c=1&imbypass=on" alt="Jo Milano Full House">
+            <h3>Jo Milano Game Of Spades Full House</h3>
+            <p class="descripcion">Perfume dulce y especiado de alta intensidad. Ideal para noche y ambientes festivos.</p>
+            <p class="precio">RD$ 4,800</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20Jo%20Milano%20Full%20House" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://www.intenseoud.com/cdn/shop/files/5_d8ca37a1-1a28-4c38-acfa-63e82ef94487.webp?v=1760042560" alt="Jo Milano Jackpot">
+            <h3>Jo Milano Game Of Spade Jackpot</h3>
+            <p class="descripcion">Aroma amaderado dulce con un fondo oscuro y especiado. Masculino, moderno y atractivo.</p>
+            <p class="precio">RD$ 4,400</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20Jo%20Milano%20Jackpot" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://yauras.cl/cdn/shop/files/AntonioBanderasMediterraneo-2025-03-24T115113.162_700x700.jpg?v=1761050807" alt="Jo Milano Bid">
+            <h3>Jo Milano Game Of Spades Bid</h3>
+            <p class="descripcion">Fragancia elegante con ámbar, especias y maderas finas. Sofisticado y varonil.</p>
+            <p class="precio">RD$ 4,400</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20Jo%20Milano%20Bid" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://perfumespremiumperu.com/wp-content/uploads/2024/12/Game-of-Spades-High-Roller-%E2%80%93-Jo-Milano-Paris-fondo.jpg" alt="Jo Milano High Roller">
+            <h3>Jo Milano Game Of Spades High Roller</h3>
+            <p class="descripcion">Cítricos frescos con maderas suaves. Limpio, lujoso y versátil.</p>
+            <p class="precio">RD$ 4,400</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20Jo%20Milano%20High%20Roller" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://aromatica.cr/cdn/shop/files/Game-of-Spades-Royale-EDP-unisex-Aromatica-CR-451865557.webp?v=1751057389&width=1200" alt="Jo Milano Royale">
+            <h3>Jo Milano Game Of Spade Royale</h3>
+            <p class="descripcion">Aroma fresco azul, limpio y profesional. Ideal para uso diario.</p>
+            <p class="precio">RD$ 4,800</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20Jo%20Milano%20Royale" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://samplessr.com/cdn/shop/files/rn-image_picker_lib_temp_eef05819-f4dc-4fd8-9009-4907c608c197.webp?v=1755881573" alt="Jo Milano Wildcard">
+            <h3>Jo Milano Game Of Spade Wildcard</h3>
+            <p class="descripcion">Dulzor especiado intenso con un aire atrevido. Fuerte y magnético.</p>
+            <p class="precio">RD$ 4,800</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20Jo%20Milano%20Wildcard" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://perfumartevip.com/wp-content/uploads/2023/08/Game-of-Spade-Win-Jo-Milano-Paris-100ml-scaled.webp" alt="Jo Milano Win">
+            <h3>Jo Milano Game Of Spades Win</h3>
+            <p class="descripcion">Cítricos deportivos con maderas claras. Energético y masculino.</p>
+            <p class="precio">RD$ 4,400</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20Jo%20Milano%20Win" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://i.ebayimg.com/images/g/KI8AAOSwAQVhctyG/s-l1200.jpg" alt="Jo Milano King">
+            <h3>Jo Milano Game Of Spades King</h3>
+            <p class="descripcion">Dulce intenso con especias marcadas. Masculino, dominante y seductor.</p>
+            <p class="precio">RD$ 4,400</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20Jo%20Milano%20King" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://perfumartevip.com/wp-content/uploads/2023/08/Game-of-Spades-Ace-de-Jo-Milano-Paris-100ml.webp" alt="Jo Milano Ace">
+            <h3>Jo Milano Game Of Spades Ace</h3>
+            <p class="descripcion">Fragancia herbal fresca con cítricos y madera ligera. Limpia y juvenil.</p>
+            <p class="precio">RD$ 4,300</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20Jo%20Milano%20Ace" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://perfumescardales.com.ar/wp-content/uploads/2024/09/ace-ruby-3.jpg" alt="Jo Milano Ruby">
+            <h3>Jo Milano Game Of Spades Ruby</h3>
+            <p class="descripcion">Rutas rojas dulces con un fondo floral cálido. Atractivo, delicado y luminoso.</p>
+            <p class="precio">RD$ 4,800</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20Jo%20Milano%20Ruby" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://perfumescardales.com.ar/wp-content/uploads/2025/10/blind-bid-1-1.jpg" alt="Jo Milano Blind Bid">
+            <h3>Jo Milano Game Of Spades Blind Bid</h3>
+            <p class="descripcion">Aroma amaderado robusto con especias fuertes. Masculino y contundente.</p>
+            <p class="precio">RD$ 4,550</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20Jo%20Milano%20Blind%20Bid" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://yauras.cl/cdn/shop/files/AntonioBanderasMediterraneo-2025-03-24T120336.226_700x700.jpg?v=1761051620" alt="Jo Milano Rouge">
+            <h3>Jo Milano Game Of Spades Rouge</h3>
+            <p class="descripcion">Dulzor ámbar rojo con notas amaderadas suaves. Elegante, sensual y sofisticado.</p>
+            <p class="precio">RD$ 4,400</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20Jo%20Milano%20Rouge" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://compuboutique.com/cdn/shop/files/Stallion-53-by-Emper_1800x.jpg?v=1719630643" alt="Emper Stallion 53">
+            <h3>Emper Stallion 53</h3>
+            <p class="descripcion">Aromático fresco con maderas suaves y especias ligeras. Masculino y equilibrado.</p>
+            <p class="precio">RD$ 2,250</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20Emper%20Stallion%2053" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://belvish.com/cdn/shop/files/lattafaasadbourbon_1.jpg?v=1737808636" alt="Lattafa Asad Bourbon">
+            <h3>Lattafa Asad Bourbon</h3>
+            <p class="descripcion">Vainilla oscura combinada con bourbon dulce y un toque ahumado. Intenso y varonil.</p>
+            <p class="precio">RD$ 2,450</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20Lattafa%20Asad%20Bourbon" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://perfumescardales.com.ar/wp-content/uploads/2024/01/mandarin-1.jpg" alt="Armaf Odyssey Mandarin Sky">
+            <h3>Armaf Odyssey Mandarin Sky</h3>
+            <p class="descripcion">Cítricos brillantes con especias dulces. Fresco, dinámico y juvenil.</p>
+            <p class="precio">RD$ 2,450</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20Armaf%20Odyssey%20Mandarin%20Sky" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://labelleperfumes.com/cdn/shop/files/ODYSSES-LIMONI-ARMAF-A3_800x.webp?v=1730844678" alt="Armaf Odyssey Limoni">
+            <h3>Armaf Odyssey Limoni</h3>
+            <p class="descripcion">Limón intenso y chispeante con fondo limpio. Energético y refrescante.</p>
+            <p class="precio">RD$ 2,750</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20Armaf%20Odyssey%20Limoni" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://invictosperfumeria.com/wp-content/uploads/2025/01/ODYSSEY-SPECTRA-2-scaled.jpg" alt="Armaf Odyssey Spectra">
+            <h3>Armaf Odyssey Spectra</h3>
+            <p class="descripcion">Aroma frutal dulce con toques limpios y modernos. Versátil, juvenil y equilibrado.</p>
+            <p class="precio">RD$ 2,750</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20Armaf%20Odyssey%20Spectra" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://limonchic.mx/cdn/shop/files/IMG-5976.jpg?v=1715105620&width=1445" alt="Armaf Odyssey Aqua">
+            <h3>Armaf Odyssey Aqua</h3>
+            <p class="descripcion">Acuático fresco con sensación de “playa limpia”. Ligero y refrescante.</p>
+            <p class="precio">RD$ 2,450</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20Armaf%20Odyssey%20Aqua" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://perfumescardales.com.ar/wp-content/uploads/2024/09/tyrant-1.jpg" alt="Armaf Odyssey Tyrant">
+            <h3>Armaf Odyssey Tyrant</h3>
+            <p class="descripcion">Dulce oscuro con especias y maderas profundas. Poderoso y dominante.</p>
+            <p class="precio">RD$ 2,450</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20Armaf%20Odyssey%20Tyrant" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://krizrealestudio.com/cdn/shop/files/untol-1-a44f1fceb42ff8d2fc17219120938089-1024-1024.jpg?v=1729876453" alt="Armaf Club de Nuit Untold">
+            <h3>Armaf Club de Nuit Untold</h3>
+            <p class="descripcion">Ámbar dulce cristalino con maderas suaves. Refinado, moderno y de excelente proyección.</p>
+            <p class="precio">RD$ 2,950</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20Armaf%20Club%20de%20Nuit%20Untold" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://www.myperfumeshop.co.nz/cdn/shop/files/Armaf_Club_De_Nuit_Imperial_EDP_For_Women_-_Google_Search_-_51.webp?v=1698851787&width=960" alt="Armaf Club de Nuit Imperiale">
+            <h3>Armaf Club de Nuit Imperiale</h3>
+            <p class="descripcion">Aroma frutal rosado con flores delicadas y vainilla suave. Lujoso y equilibrado.</p>
+            <p class="precio">RD$ 2,950</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20Armaf%20Club%20de%20Nuit%20Imperiale" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://m.media-amazon.com/images/I/81gB9yyKyVL._AC_UF350,350_QL80_.jpg" alt="Armaf Club de Nuit Imperiale">
+            <h3>9PM Elixir EDP 3.4</h3>
+            <p class="descripcion">Perfume intenso, dulce y especiado, con vainilla, cuero y notas cálidas; ideal para la noche y para dejar una impresión sensual y elegante.</p>
+            <p class="precio">RD$ 2,650</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20Armaf%20Club%20de%20Nuit%20Imperiale" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://m.media-amazon.com/images/I/61q1Lah57SL._AC_UF350,350_QL80_.jpg" alt="Armaf Club de Nuit Imperiale">
+            <h3>Asad Elixir EDP 3.4</h3>
+            <p class="descripcion">Fragancia potente, especiada y dulce con mucha presencia; moderna y llamativa.</p>
+            <p class="precio">RD$ 2,450</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20Armaf%20Club%20de%20Nuit%20Imperiale" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://perfumartevip.com/wp-content/uploads/2022/06/Bharara-King-100ml-scaled.webp" alt="Armaf Club de Nuit Imperiale">
+            <h3>Bharara King 3.4 EDP MEN</h3>
+            <p class="descripcion">Perfume fresco, cítrico y elegante con fondo dulce; versátil para uso diario.</p>
+            <p class="precio">RD$ 3,450</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20Armaf%20Club%20de%20Nuit%20Imperiale" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://www.bhararabeauty.com/cdn/shop/files/Bharara_King_Gift_Set_1.jpg?v=1774976452&width=1946" alt="Armaf Club de Nuit Imperiale">
+            <h3>BHARARA SET KING 4 PCS EDP 3.4 U</h3>
+            <p class="descripcion">Set completo con perfume y productos corporales, aroma fresco y elegante ideal para regalo.</p>
+            <p class="precio">RD$ 4,400</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20Armaf%20Club%20de%20Nuit%20Imperiale" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+
+        <div class="card">
+            <img src="https://m.media-amazon.com/images/I/51ndrqodwxL._AC_UF350,350_QL80_.jpg" alt="Armaf Club de Nuit Imperiale">
+            <h3>Collar con Aroma</h3>
+            <p class="descripcion">Accesorio con fragancia suave que se lleva en el cuello, práctico para oler bien todo el día.</p>
+            <p class="precio">RD$ 600</p>
+            <a href="https://wa.me/18097410013?text=Hola%20Nika%20Perfumes,%20me%20interesa%20Armaf%20Club%20de%20Nuit%20Imperiale" class="btn-ws" target="_blank">Pedir por WhatsApp</a>
+        </div>
+    </div>
+</div>
+
+</body>
+<script>
+const searchInput = document.getElementById("searchInput");
+const cards = document.querySelectorAll(".card");
+
+searchInput.addEventListener("keyup", function() {
+    let filter = searchInput.value.toLowerCase();
+
+    cards.forEach(card => {
+        let text = card.innerText.toLowerCase();
+
+        if (text.includes(filter)) {
+            card.style.display = "flex";
+        } else {
+            card.style.display = "none";
+        }
+    });
+});
+</script>
+</html>

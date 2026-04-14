@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nika Perfumes | Inicio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        :root { --oro: #d4af37; --negro: #0a0a0a; --blanco: #ffffff; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; background-color: var(--negro); color: var(--blanco); overflow-x: hidden; }
+        
+        header { padding: 1.5rem; text-align: center; background: rgba(0,0,0,0.8); position: fixed; width: 100%; z-index: 100; }
+        h1 { font-family: 'Playfair Display', serif; font-size: 2.5rem; letter-spacing: 8px; color: var(--oro); text-transform: uppercase; }
+
+        .hero-container { display: flex; height: 100vh; width: 100%; }
+        .section { 
+            flex: 1; position: relative; display: flex; align-items: center; 
+            justify-content: center; transition: all 0.7s ease; overflow: hidden; text-decoration: none; 
+        }
+        .section:hover { flex: 1.4; }
+        
+        .men { background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&q=80&w=1000'); background-size: cover; background-position: center; }
+        .women { background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&q=80&w=1000'); background-size: cover; background-position: center; border-left: 1px solid var(--oro); }
+
+        .section-content { text-align: center; padding: 20px; }
+
+        /* TEXTO CON MOVIMIENTO CONSTANTE */
+        .section h2 { 
+            font-family: 'Playfair Display', serif; 
+            font-size: 4rem; 
+            margin-bottom: 1.5rem; 
+            color: var(--blanco); 
+            letter-spacing: 3px; 
+            animation: floatText 3s ease-in-out infinite;
+        }
+
+        /* Animación flotante */
+        @keyframes floatText {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+            100% { transform: translateY(0); }
+        }
+
+        /* Hover elegante */
+        .section:hover h2 {
+            color: var(--oro);
+            transform: scale(1.08);
+            text-shadow: 0 0 12px rgba(212,175,55,0.5);
+        }
+
+        .btn-explorar { 
+            padding: 15px 45px; border: 2px solid var(--oro); background: transparent; 
+            color: var(--oro); text-transform: uppercase; letter-spacing: 3px; 
+            font-weight: bold; transition: 0.4s; cursor: pointer;
+        }
+        .section:hover .btn-explorar { background: var(--oro); color: var(--negro); transform: scale(1.1); }
+
+        /* CELULARES */
+        @media (max-width: 768px) {
+            .hero-container { flex-direction: column; }
+            
+            h1 { font-size: 1.5rem; letter-spacing: 4px; }
+            
+            .section h2 { font-size: 2.2rem; margin-bottom: 1rem; }
+            
+            .btn-explorar { padding: 10px 30px; font-size: 0.8rem; letter-spacing: 2px; }
+            
+            .women { border-left: none; border-top: 1px solid var(--oro); }
+        }
+    </style>
+</head>
+<body>
+    <header><h1>Nika Perfumes</h1></header>
+
+    <div class="hero-container">
+        <a href="hombres.html" class="section men">
+            <div class="section-content">
+                <h2>CABALLEROS</h2>
+                <div class="btn-explorar">Ver Colección</div>
+            </div>
+        </a>
+
+        <a href="mujeres.html" class="section women">
+            <div class="section-content">
+                <h2>DAMAS</h2>
+                <div class="btn-explorar">Ver Colección</div>
+            </div>
+        </a>
+    </div>
+</body>
+</html>
